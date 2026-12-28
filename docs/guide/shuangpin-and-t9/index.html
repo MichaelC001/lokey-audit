@@ -36,7 +36,7 @@
         "@type": "Article",
         "headline": "iOS 原生手感替代方案：小鹤/自然码/微软/搜狗双拼、原生双行九宫格与一笔滑行指南",
         "datePublished": "2026-12-03",
-        "dateModified": "2026-12-04",
+        "dateModified": "2026-12-28",
         "author": { "@type": "Organization", "name": "Kianuni", "url": "https://lokeyink.com/" },
         "publisher": { "@type": "Organization", "name": "Lokey", "url": "https://lokeyink.com/" },
         "mainEntityOfPage": "https://lokeyink.com/guide/shuangpin-and-t9/"
@@ -78,14 +78,16 @@
         很多从系统原生键盘换到第三方输入法的用户，最终又退回原生，往往不是因为功能不够多，而是因为<strong>键距差了半毫米、候选栏挤满无关按钮、或者打字节奏别扭</strong>。Lokey 从第一天起就按 1:1 苹果原生光学布局和交互直觉打磨，把「不改肌肉记忆」放在第一位。
       </p>
       <div class="guide-meta">
-        <span>更新日期：2026-12-04</span>
-        <span>适用版本：Lokey 1.0.5+（全部输入方案永久免费开放）</span>
+        <span>更新日期：2026-12-28</span>
+        <span>适用版本：Lokey 1.0.6+（全部输入方案永久免费开放）</span>
       </div>
 
       <h2>一、26 键全拼 + 常用词组一笔滑行（Swipe）</h2>
       <ul>
         <li><strong>单键点按 0ms 零延迟</strong>：普通双拇指高速连打时绝不等待滑行手势判定，抬手即出字，保持苹果原生的干脆利落。</li>
-        <li><strong>单指一笔连滑常用词组</strong>：想单手打字时，手指不抬起直接顺着字母划过，内置离线神经滑行引擎会在本机毫秒级解码常用词与短句，并配以 120Hz 跟手墨迹反馈；无论内置词库、本地自造词还是外挂 55.4 万词白霜包均可直接滑出。</li>
+        <li><strong>单指一笔连滑常用词组</strong>：想单手打字时，手指不抬起直接顺着字母划过，内置离线神经滑行引擎会在本机快速解码常用词与短句，并配以 120Hz 跟手墨迹反馈；无论内置词库、本地自造词还是外挂 55.6 万词白霜包均可直接滑出。</li>
+        <li><strong>纯英文（ABC）离线补全与纠错</strong>：切到英文模式后同样支持离线词补全、邻键/换位/漏敲纠错与常见缩写补撇号（如 <code>dont → don't</code>），点选自动补空格并在紧跟标点时自动收掉多余空格，空格纠错可按退格一键撤回，URL、邮箱和密码框自动跳过防误改。</li>
+        <li><strong>上屏后退格快速换同音字</strong>：点选或滑行上屏后立刻按一次退格，候选栏会在原地展开同音替代词，点一下直接替换并顺手更新常用排序。</li>
         <li><strong>全小写句中无缝中英混输</strong>：无需频繁切纯英文，中文状态下直接连打 <code>yongjavakaifa</code>、<code>woaiiphone</code>、<code>yongreactxieyemian</code> 等常见词即可整句识别输出中英混排。</li>
         <li><strong>26 键盲打与滑行热区自适应（Pro）</strong>：日常使用中自动贴合你的双拇指落点偏移与易混键位（不留存原始输入文本），在体验台完成「十句校准」后还能查看个人双热区云图。</li>
       </ul>
@@ -122,7 +124,7 @@
           <tbody>
             <tr>
               <td><strong>长按左下角 <code>123</code> 键</strong>（26 键）</td>
-              <td>在中文与纯英文模式之间快速切换（九宫格直接点 <code>ABC</code>）</td>
+              <td>在中文与纯英文模式之间快速切换，若已输入拼音字母会自动保留并直接进入纯英文补全（九宫格直接点 <code>ABC</code>）</td>
             </tr>
             <tr>
               <td><strong>长按空格键左右拖动</strong></td>
@@ -189,7 +191,7 @@
         <span>用 otool、nm 与 codesign 自查 0 网络符号。</span>
       </a>
       <a class="guide-related-card" href="../frost-lexicon/">
-        <strong>55.4 万词白霜词库与 Rime 迁移指南</strong>
+        <strong>55.6 万词白霜词库与 Rime 迁移指南</strong>
         <span>一键快捷指令挂载大词库与鼠须管短语同步教程。</span>
       </a>
     </section>

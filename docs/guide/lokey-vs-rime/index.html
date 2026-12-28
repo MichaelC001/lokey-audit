@@ -37,7 +37,7 @@
         "@type": "Article",
         "headline": "Lokey 与 iOS 上 Rime 系输入法的本质区别：从物理按键到触控屏的架构分水岭",
         "datePublished": "2026-12-02",
-        "dateModified": "2026-12-17",
+        "dateModified": "2026-12-28",
         "author": { "@type": "Organization", "name": "Kianuni", "url": "https://lokeyink.com/" },
         "publisher": { "@type": "Organization", "name": "Lokey", "url": "https://lokeyink.com/" },
         "mainEntityOfPage": "https://lokeyink.com/guide/lokey-vs-rime/"
@@ -108,8 +108,8 @@
         经常被问到：既然 iOS 上已经有基于开源 Rime 引擎的离线输入法，为什么还要重新写一个 Lokey？事实上，我自己 Mac 上用的也是鼠须管（Squirrel），Rime 是桌面端极其优秀的开源输入引擎；但 Lokey 从第一行代码起，就只为 iPhone 玻璃触控屏与 iOS 沙盒环境重新构建。两者的分水岭并非表层皮肤，而是底层设计范式的不同。
       </p>
       <div class="guide-meta">
-        <span>整理更新：2026-12-17</span>
-        <span>适用版本：Lokey 1.0.5+</span>
+        <span>整理更新：2026-12-28</span>
+        <span>适用版本：Lokey 1.0.6+</span>
       </div>
 
       <h2>一、一张表看懂五大底层范式差异</h2>
@@ -136,7 +136,7 @@
             <tr>
               <td><strong>内存与词库架构</strong></td>
               <td>高度灵活的方案部署，大词表容易逼近 iOS 键盘内存上限</td>
-              <td>内置 50 万+ 词库与外挂 55.4 万词语法包均采用只读零拷贝 <code>mmap</code>，极限峰值稳压 &lt; 30 MiB</td>
+              <td>内置 48.7 万词基础库与外挂 55.6 万词语法包均采用只读零拷贝 <code>mmap</code>，极限峰值稳压 &lt; 30 MiB</td>
             </tr>
             <tr>
               <td><strong>隐私边界</strong></td>
@@ -180,7 +180,7 @@
         iOS 给第三方键盘扩展（<code>.appex</code>）划定了极其苛刻的运行内存配额，一旦峰值冲高，系统会直接静默杀掉键盘进程，表现为打字中途闪退或切回系统默认英文键盘。
       </p>
       <p>
-        因此 Lokey 从数据结构层面避免将几十万词表反序列化到运行内存中：内置 50 万+ 开放许可纯净词库，以及可选的 55.4 万词白霜 + 万象语法扩展包，全部采用<strong>只读零拷贝 <code>mmap</code> 按需直读</strong>，即便挂满大词库，键盘进程极限峰值内存依然稳压在 <strong>30 MiB 以内</strong>。
+        因此 Lokey 从数据结构层面避免将几十万词表反序列化到运行内存中：内置 48.7 万词开放许可基础词库，以及可选的 55.6 万词白霜 + 万象语法扩展包，全部采用<strong>只读零拷贝 <code>mmap</code> 按需直读</strong>，即便挂满大词库，键盘进程极限峰值内存依然稳压在 <strong>30 MiB 以内</strong>。
       </p>
       <p>
         另一个高频疑问是：<strong>既然 Lokey 物理零联网，为什么改设置、挂外置词库和开震动还要开启「允许完全访问」？</strong>
@@ -222,7 +222,7 @@
         <span>拆解零 WebKit、零 UIPasteboard 与克制减法背后的硬边界。</span>
       </a>
       <a class="guide-related-card" href="../pack-studio-and-offline-lexicon/">
-        <strong>30MB 红线下挂 55 万词与 465 万条语法原理解析</strong>
+        <strong>30MB 红线下挂 55.6 万词与 463 万条语法原理解析</strong>
         <span>看懂只读 mmap、浏览器本地合包工坊与快捷指令 SHA-256 闭环。</span>
       </a>
       <a class="guide-related-card" href="../ios-keyboard-comparison/">

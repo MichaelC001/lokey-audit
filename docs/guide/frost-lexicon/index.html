@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>iOS 离线导入 55.4 万词白霜（Rime-Frost）词库与鼠须管 Rime 迁移指南 — Lokey</title>
-  <meta name="description" content="教你在 iPhone 上为纯离线输入法 Lokey 一键挂载 55.4 万词白霜（Rime-Frost）.lokeypack 词库包，支持只读 mmap 不占运行内存不闪退，以及 Rime .dict.yaml / .userdb.txt 导入与鼠须管 custom_phrase.txt 本地双向同步。" />
+  <title>iOS 离线导入 55.6 万词白霜（Rime-Frost）词库与鼠须管 Rime 迁移指南 | Lokey</title>
+  <meta name="description" content="教你在 iPhone 上为纯离线输入法 Lokey 一键挂载 55.6 万词白霜（Rime-Frost）.lokeypack 词库包，支持只读 mmap 不占运行内存不闪退，以及 Rime .dict.yaml / .userdb.txt 导入与鼠须管 custom_phrase.txt 本地双向同步。" />
   <meta name="keywords" content="iOS白霜词库,Rime-Frost,iOS雾凇拼音,Rime词库导入iPhone,鼠须管同步iOS,lokeypack安装教程,Lokey外部词库" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta name="apple-itunes-app" content="app-id=6837653938" />
@@ -16,7 +16,7 @@
   <meta property="og:site_name" content="Lokey" />
   <meta property="og:url" content="https://lokeyink.com/guide/frost-lexicon/" />
   <meta property="og:locale" content="zh_CN" />
-  <meta property="og:title" content="iOS 离线导入 55.4 万词白霜词库与鼠须管 Rime 迁移指南 — Lokey" />
+  <meta property="og:title" content="iOS 离线导入 55.6 万词白霜词库与鼠须管 Rime 迁移指南 | Lokey" />
   <meta property="og:description" content="官方快捷指令一键安装、手动离线编译自定义专业词表、以及 Rime 个人词库迁移与鼠须管本地安全书签双向同步完整教程。" />
   <meta property="og:image" content="https://lokeyink.com/assets/og-card.png?v=3" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -29,12 +29,12 @@
         "@type": "BreadcrumbList",
         "itemListElement": [
           { "@type": "ListItem", "position": 1, "name": "Lokey 首页", "item": "https://lokeyink.com/" },
-          { "@type": "ListItem", "position": 2, "name": "白霜 55.4 万词库与 Rime 迁移指南", "item": "https://lokeyink.com/guide/frost-lexicon/" }
+          { "@type": "ListItem", "position": 2, "name": "白霜 55.6 万词库与 Rime 迁移指南", "item": "https://lokeyink.com/guide/frost-lexicon/" }
         ]
       },
       {
         "@type": "HowTo",
-        "name": "在 iOS 上为 Lokey 导入 55.4 万词白霜（Rime-Frost）扩展词库包",
+        "name": "在 iOS 上为 Lokey 导入 55.6 万词白霜（Rime-Frost）扩展词库包",
         "step": [
           { "@type": "HowToStep", "name": "确认系统已开启允许完全访问", "text": "在 iPhone 设置 → 通用 → 键盘 → Lokey 中开启「允许完全访问」，使键盘扩展可读取本机共享容器中的外挂词库（Lokey 本身无联网能力）。" },
           { "@type": "HowToStep", "name": "通过官方快捷指令或手动下载 .lokeypack", "text": "运行官方 iOS 快捷指令「更新Lokey词库」自动从 packs.lokeyink.com 拉取最新版并完成 SHA-256 校验，或从 GitHub Releases 手动下载 rime-frost.lokeypack。" },
@@ -68,18 +68,18 @@
       <span>/</span>
       <span>使用指南</span>
       <span>/</span>
-      <span>白霜 55.4 万词库与 Rime 迁移指南</span>
+      <span>白霜 55.6 万词库与 Rime 迁移指南</span>
     </nav>
 
     <article class="guide-article">
       <div class="guide-kicker"><span class="guide-dot"></span>词库扩展与 Rime 生态互通</div>
-      <h1>iOS 离线导入 55.4 万词白霜（Rime-Frost）词库与鼠须管 Rime 迁移指南</h1>
+      <h1>iOS 离线导入 55.6 万词白霜（Rime-Frost）词库与鼠须管 Rime 迁移指南</h1>
       <p class="guide-lead">
-        Lokey 自带 50 万+ 精校基础词库，日常聊天开箱即用；如果你平时重度输入网络热词、科技/医学/金融等垂直领域专有名词，或者本来就是 macOS 鼠须管（Squirrel）/ Rime 老玩家，还可以把 <strong>55.4 万词白霜（Rime-Frost）扩展包</strong>或自己的 Rime 个人词表纯离线接入 Lokey，而且不撑爆 iOS 键盘内存。
+        Lokey 自带 48.7 万词基础词库，日常聊天开箱即用；如果你平时重度输入网络热词、科技/医学/金融等垂直领域专有名词，或者本来就是 macOS 鼠须管（Squirrel）/ Rime 老玩家，还可以把 <strong>55.6 万词白霜（Rime-Frost）扩展包</strong>或自己的 Rime 个人词表纯离线接入 Lokey，而且不撑爆 iOS 键盘内存。
       </p>
       <div class="guide-meta">
-        <span>更新日期：2026-12-12</span>
-        <span>适用版本：Lokey 1.0.5+（外部 .lokeypack 挂载与 Rime 迁移属 Lokey Pro 一次性买断权益）</span>
+        <span>更新日期：2026-12-28</span>
+        <span>适用版本：Lokey 1.0.6+（外部 .lokeypack 挂载与 Rime 迁移属 Lokey Pro 一次性买断权益）</span>
       </div>
 
       <h2>一、为什么 iOS 上挂 55 万词库不会像传统方案那样卡顿闪退？</h2>
@@ -90,7 +90,7 @@
         Lokey 将外挂词库编译为紧凑的静态只读二进制格式 <code>.lokeypack</code>（<code>v0.9.12</code> 约 83.81 MB，含 556,456 条中文词条、219,187 条简拼索引、21,348 条英文与混输词条与 4,635,441 条万象离线语法转移边）。导入后键盘扩展采用<strong>只读零拷贝内存映射（mmap）</strong>直接按需读取磁盘页，不把整份词库拷贝进运行内存，由系统自动按需换页回收，因此即使挂载 55 万词库与离线语法模型连续长文输入，键盘依然轻快不闪退。
       </p>
 
-      <h2>二、三种方式导入 55.4 万词白霜扩展包</h2>
+      <h2>二、三种方式导入 55.6 万词白霜扩展包</h2>
       <div class="guide-callout">
         <strong>前置提醒</strong>
         <p>导入外部词库前，请先确认已在「系统设置 → 通用 → 键盘 → Lokey」中开启「允许完全访问」（仅用于本机 App Group 共享容器读写词库，Lokey 自身不含任何联网代码）。</p>
@@ -134,8 +134,8 @@ python3 scripts/build_lokeypack.py --extra-dict my_domain.dict.yaml -o dist/my-c
 
       <div class="guide-cta">
         <div>
-          <h3>体验 55.4 万词纯离线零卡顿</h3>
-          <p>内置 50 万+ 词库永久免费；Lokey Pro 一次性买断解锁外挂词库、Rime 迁移与热区校准。</p>
+          <h3>体验 55.6 万词纯离线零卡顿</h3>
+          <p>内置 48.7 万词基础库永久免费；Lokey Pro 一次性买断解锁外挂词库、Rime 迁移与热区校准。</p>
         </div>
         <div class="guide-cta-actions">
           <a class="guide-cta-btn" href="https://apps.apple.com/app/lokey/id6837653938" target="_blank" rel="noopener">App Store 下载 Lokey</a>
