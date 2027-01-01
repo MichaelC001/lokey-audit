@@ -95,15 +95,17 @@ Lokey 内置开放许可的基础词库（开箱即用，无需联网），同�
 ### 1. 社区开源扩展词库参考（独立仓库）
 - **`Kianuni/lokey-frost-pack`**（独立开源外部词库、网页端词库合包工坊与离线编译器仓库）：
   - 仓库主页：<https://github.com/Kianuni/lokey-frost-pack>
+  - iOS 快捷指令一键更新（更新Lokey词库）：<https://www.icloud.com/shortcuts/c68654181363442c8388d4c869d6da57>
   - 网页端词库合包工坊（Pack Studio，浏览器本地 Web Worker 免命令行合并 `.scel` / `.bdict` / `.qcel` / `.dict.yaml`）：<https://studio.lokeyink.com/>
   - 最新预编译 Release 下载：<https://github.com/Kianuni/lokey-frost-pack/releases/latest>（或高速镜像 <https://packs.lokeyink.com/latest/rime-frost.lokeypack>；`v0.9.12` 约 `83.81 MB`，含 `556,456` 条中文词条、`219,187` 条简拼索引、`21,348` 条英文与混输词条、`419,041` 条上下文搭配与单文件内嵌万象离线语法增强段 `4,635,441` 条搭配边及可独立校验的 `.sha256` 文件）
 
-### 2. iOS 设备导入步骤
-1. **下载保存至「文件」App**：用系统浏览器打开上方 Releases 页面下载 `*.lokeypack` 文件至 iPhone「文件」App（或从 Mac 隔空投送 AirDrop 到 iPhone）。
-2. **两种任选方式导入 Lokey**：
-   - **方式 A（在 Lokey 内导入）**：打开 **Lokey → 词库数据 → 导入外部 `.lokeypack` 词库包**（或进入「管理基础词库与已安装包」），在文件选择器中选中下载好的 `.lokeypack` 文件。
-   - **方式 B（用 Lokey 打开）**：在系统「文件」App 中长按或点击该 `.lokeypack` 文件 → 点击左下角**分享** → 选择 **「用 Lokey 打开」**。
-3. **本机校验与热挂载**：在预览页核对词条数、来源与 SHA-256 摘要后确认安装，即可零延迟切换生效；在「基础词库管理」中支持多包共存，可随时**一键切回内置词库**或左滑删除外部包。
+### 2. iOS 设备导入与更新步骤
+1. **方式一（推荐）：iOS 快捷指令一键更新**
+   - 在 iPhone 上安装官方快捷指令 **[更新Lokey词库](https://www.icloud.com/shortcuts/c68654181363442c8388d4c869d6da57)**，运行后经由 `packs.lokeyink.com` 下载最新 `rime-frost.lokeypack`，在系统快捷指令内完成本机 SHA-256 完整性校验，校验通过后自动唤起 Lokey 进入导入确认页（联网请求全程留在系统快捷指令内，Lokey 本体不含联网代码）。
+2. **方式二：手动下载至「文件」App 或隔空投送导入**
+   - 用系统浏览器从上方 Releases 页面或 `packs.lokeyink.com` 下载 `*.lokeypack` 文件至 iPhone「文件」App（或从 Mac 隔空投送 AirDrop 到 iPhone）；
+   - 打开 **Lokey → 词库数据 → 导入外部 `.lokeypack` 词库包**（或进入「管理基础词库与已安装包」）选中该文件，也可在系统「文件」App 中点按该文件选择**分享 → 用 Lokey 打开**。
+3. **本机校验与切换**：在预览页核对词条数、来源与 SHA-256 摘要后确认安装，即可切换生效；在「基础词库管理」中支持多包共存，可随时切回内置词库或左滑删除外部包。
 
 ### 3. 如何自行离线编译 `.lokeypack` 词库包
 Lokey 不限制官方签名包，任何用户均可在电脑端使用 [`Kianuni/lokey-frost-pack`](https://github.com/Kianuni/lokey-frost-pack) 提供的零第三方依赖 Python 3 编译器离线打包（复现发布包、追更上游热词，或通过 `--extra-dict` 合入个人/行业 `.dict.yaml` 专业词表）：
@@ -116,7 +118,7 @@ cd lokey-frost-pack
 python3 scripts/build_lokeypack.py --extra-dict my_domain.dict.yaml -o dist/my-custom.lokeypack
 ```
 
-> **English Summary**: Lokey ships with an independent built-in lexicon and never downloads dictionaries over the network. Users can download a prebuilt community `.lokeypack` (such as [`Kianuni/lokey-frost-pack`](https://github.com/Kianuni/lokey-frost-pack/releases/latest)) or compile their own custom `.lokeypack` offline with `python3 scripts/build_lokeypack.py --extra-dict my_domain.dict.yaml`, save/AirDrop it to the iOS **Files** app, and import it via **Lokey → Lexicon Data → Import External `.lokeypack`** or **Share → Open in Lokey**. Lokey validates format bounds and SHA-256 locally before read-only `mmap` mounting and supports one-tap rollback to the built-in lexicon at any time.
+> **English Summary**: Lokey ships with an independent built-in lexicon and never downloads dictionaries over the network. To install or update an external `.lokeypack`, run the official iOS Shortcut **[Update Lokey Pack](https://www.icloud.com/shortcuts/c68654181363442c8388d4c869d6da57)** (which fetches the latest `rime-frost.lokeypack` from [`packs.lokeyink.com`](https://packs.lokeyink.com/latest/rime-frost.lokeypack), verifies its SHA-256 checksum on-device inside Apple Shortcuts, and opens Lokey to import), merge custom wordlists locally in the browser via **[Pack Studio](https://studio.lokeyink.com/)**, or manually download/compile a `.lokeypack` ([`Kianuni/lokey-frost-pack`](https://github.com/Kianuni/lokey-frost-pack/releases/latest) / `python3 scripts/build_lokeypack.py --extra-dict my_domain.dict.yaml`) to the iOS **Files** app and open it via **Lokey → Lexicon Data → Import External `.lokeypack`** or **Share → Open in Lokey**. Lokey validates format bounds and SHA-256 locally before read-only `mmap` mounting and supports switching back to the built-in lexicon at any time.
 
 ---
 
@@ -124,7 +126,7 @@ python3 scripts/build_lokeypack.py --extra-dict my_domain.dict.yaml -o dist/my-c
 
 ## English
 
-> 🌐 **Product Showcase & Interactive Demo**: **<https://lokeyink.com/>** · 🍎 **App Store**: **[Download on the App Store](https://apps.apple.com/app/lokey/id6837653938)** · Binary Audit Report: **[`AUDIT_REPORT.md`](./AUDIT_REPORT.md)** · Companion Lexicon Pack: **[`Kianuni/lokey-frost-pack`](https://github.com/Kianuni/lokey-frost-pack)** · Privacy Policy: **[`PRIVACY.md`](./PRIVACY.md)**
+> 🌐 **Product Showcase & Interactive Demo**: **<https://lokeyink.com/>** · 🍎 **App Store**: **[Download on the App Store](https://apps.apple.com/app/lokey/id6837653938)** · Binary Audit Report: **[`AUDIT_REPORT.md`](./AUDIT_REPORT.md)** · Companion Lexicon Pack: **[`Kianuni/lokey-frost-pack`](https://github.com/Kianuni/lokey-frost-pack)** · One-Tap Update Shortcut: **[iOS Shortcut](https://www.icloud.com/shortcuts/c68654181363442c8388d4c869d6da57)** · Privacy Policy: **[`PRIVACY.md`](./PRIVACY.md)**
 
 **Lokey** is an offline, zero-network iOS Chinese keyboard supporting **26-key Full Pinyin (with single-stroke word & phrase swipe)**, **pure English (`ABC`) offline completion & typo correction**, **9-key T9 Pinyin (with native permanent two-row top bar and chained multi-syllable locking)**, **Xiaohe/Ziranma/Microsoft/Sogou Shuangpin**, and **foldable split layouts**, built around **1:1 native iOS ergonomics** and **verifiable zero-data-collection privacy**. Powered on-device by the **Inkstone** engine, it combines an on-device neural swipe decoder, offline English autocorrect (smart auto-space, punctuation space collapse, 1-Backspace undo, and long-press `123` to switch to English while keeping already-typed letters), post-commit Backspace homophone replacement, adaptive blind-typing & swipe feel calibration, bidirectional sentence semantics, pull-down Pinyin/Radical/Stroke candidate filtering, contextual smart punctuation suggestions, Huge candidate font size, long-press chevron keyboard dismiss, inline lowercase CN-EN mixed decoding, word-level OpenCC Simplified/Traditional conversion (with default `「」` quotes for TW/HK and Traditional next-word suggestions), expanded utility symbols & spoken emoji triggers, left/right one-handed & split layouts, local user-phrase memory with undo rollback & bidirectional Rime `custom_phrase.txt` bookmark sync, single-pulse continuous `CoreHaptics`, and zero-copy `.lokeypack` `mmap` mounting, with zero networking frameworks or socket symbols in compiled binaries.
 
